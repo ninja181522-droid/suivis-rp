@@ -382,6 +382,50 @@ textarea.recit{font-family:var(--lettre);font-size:15px;line-height:1.75;min-hei
 .badge.ok{color:var(--valide);border-color:rgba(76,175,122,.4);background:rgba(76,175,122,.10)}
 .badge.change{color:var(--refuse);border-color:rgba(224,98,91,.45);background:rgba(224,98,91,.10)}
 .badge.wait{color:var(--confirmer);border-color:rgba(98,168,229,.45);background:rgba(98,168,229,.10)}
+.etiquette.discord{color:#8f98ff;background:rgba(88,101,242,.12)}
+.liaison-entete{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:end}
+.liaison-entete label{display:block;font-size:13px;font-weight:700;color:var(--texte2);margin-bottom:6px}
+.liaison-etat{margin:12px 0 0;font-size:14px;color:var(--texte2)}
+.liaison-etat.ok{color:var(--valide)} .liaison-etat.err{color:var(--refuse)}
+.grille-liaison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.bloc-liaison{padding:16px 18px;border-radius:14px;background:var(--fond-carte, rgba(255,255,255,.03));border:1px solid var(--ligne);transition:opacity .15s}
+.bloc-liaison.eteint .corps-liaison{opacity:.5}
+.bloc-liaison h3{margin:0;font-size:16px}
+.bloc-liaison .tete{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.bloc-liaison p{margin:6px 0 12px;font-size:13px;color:var(--texte3)}
+.pastille-role{width:10px;height:10px;border-radius:50%;flex:none;background:var(--texte3)}
+.ajout-role{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.ajout-role select,.ajout-role input{flex:1 1 160px;min-width:0}
+@media (max-width:760px){.grille-liaison{grid-template-columns:minmax(0,1fr)}.liaison-entete{grid-template-columns:minmax(0,1fr)}}
+.ligne-auto{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--ligne)}
+.ligne-auto:first-of-type{border-top:0}
+.ligne-auto .txt{flex:1 1 220px;min-width:0}
+.ligne-auto .txt b{display:block;font-size:15px} .ligne-auto .txt span{font-size:13px;color:var(--texte3)}
+.ligne-auto select{width:auto;min-width:90px}
+.bloc-liaison textarea{min-height:90px;margin-top:8px}
+.guide-premier{margin:0 0 22px;padding:20px 22px;border-radius:16px;background:linear-gradient(0deg,rgba(150,90,232,.14),rgba(150,90,232,.04));border:1px solid var(--ligne)}
+.guide-premier h2{margin:0 0 6px;font-size:19px}
+.guide-premier ol{margin:10px 0 14px;padding-left:20px;font-size:14px;color:var(--texte2);display:grid;gap:4px}
+.verif-envoi{margin-top:18px;padding:16px 18px;border-radius:14px;border:1px solid var(--ligne)}
+.verif-envoi b.t{display:block;margin-bottom:10px;font-size:14px}
+.verif-liste{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+.verif-item{display:flex;gap:9px;align-items:center;font-size:14px;color:var(--texte3);transition:color .15s}
+.verif-item .rond{width:18px;height:18px;flex:none;border-radius:50%;border:1.5px solid var(--texte3);display:grid;place-items:center;font-size:11px;font-weight:800;color:transparent;transition:background .15s,border-color .15s,transform .15s}
+.verif-item.ok{color:var(--texte)} .verif-item.ok .rond{background:var(--valide);border-color:var(--valide);color:#fff;transform:scale(1.05)}
+.verif-item.conseil .rond{border-style:dashed}
+.exemple-guide{white-space:pre-wrap;font-family:Merriweather,Georgia,serif;font-size:14px;line-height:1.7;padding:16px;border-radius:12px;background:rgba(150,90,232,.07);max-height:50vh;overflow:auto}
+@media (max-width:640px){.verif-liste{grid-template-columns:minmax(0,1fr)}}
+.bandeau-archive{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:0 0 18px;padding:14px 18px;border-radius:14px;background:linear-gradient(0deg,rgba(150,150,170,.14),rgba(150,150,170,.05));border:1px solid var(--ligne);font-size:14px;color:var(--texte2)}
+.bandeau-archive b{display:block;color:var(--texte);margin-bottom:2px}
+.table-roles{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:8px 12px;align-items:center;margin-top:6px}
+.table-roles span{font-size:14px;color:var(--texte2);overflow-wrap:anywhere}
+.table-roles select,.table-roles input{min-width:0;width:100%}
+.titre-plus{margin:26px 0 4px;font-size:16px}
+.etiquette.principal{color:#d4a64a;background:rgba(212,166,74,.12)}
+.bandeau-archive svg{width:28px;height:28px;flex:none;color:var(--texte3)}
+.carte-roblox{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 20px;padding:14px 18px;border-radius:14px;border:1px solid var(--ligne);background:linear-gradient(0deg,rgba(150,90,232,.10),rgba(150,90,232,.03))}
+.carte-roblox .txt{flex:1 1 260px;min-width:0;font-size:14px;color:var(--texte2)} .carte-roblox .txt b{display:block;color:var(--texte);font-size:15px}
+.code-roblox{font-family:ui-monospace,Consolas,monospace;font-size:clamp(20px,6.5vw,30px);font-weight:800;letter-spacing:clamp(1px,.8vw,6px);white-space:nowrap;padding:12px 18px;border-radius:12px;background:rgba(150,90,232,.12);text-align:center;margin:6px 0 12px;user-select:all}
 .ligne-decision{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 18px;align-items:center}
 .ligne-decision .t{font-weight:700;font-size:16px;margin:4px 0}
 .ligne-decision .droite{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right}
@@ -892,6 +936,7 @@ function compterStatuts(liste){
 /* grades : Fondateur > Admin > Staff > Joueur */
 const estStaffP = p => !!(p && (p.est_staff || p.est_admin || p.est_fondateur));
 const estAdminP = p => !!(p && (p.est_admin || p.est_fondateur));
+const estAccepteP = p => !!(p && (p.acces === "accepte" || estStaffP(p)));
 const nomRole = p => !p ? "Joueur" : p.est_fondateur ? "Fondateur" : p.est_admin ? "Admin" : p.est_staff ? "Staff" : "Joueur";
 const badgeRole = p => el("span", {class:"role-badge role-" + nomRole(p), text:nomRole(p)});
 function duree(sec){
@@ -951,6 +996,60 @@ function apiSupabase(){
     },
     async deconnexion(){ await sb.auth.signOut(); uid = null; },
     async moi(){ return ok(await sb.from("profils").select("*").eq("id", uid).single()); },
+    async lireLiaison(){ return ok(await sb.rpc("lire_liaison")); },
+    async wipePersonnage(id){ ok(await sb.rpc("wipe_personnage", {p_id:id})); },
+    async choisirPrincipal(id){ ok(await sb.rpc("choisir_principal", {p_id:id})); },
+    async resynchroniserTous(){ return ok(await sb.rpc("resynchroniser_tous")); },
+    async codeRoblox(){ return ok(await sb.rpc("code_roblox")); },
+    async delierRoblox(){ ok(await sb.rpc("delier_roblox")); },
+    async lireNettoyage(){ return ok(await sb.rpc("lire_nettoyage")); },
+    async enregistrerNettoyage(p){ ok(await sb.rpc("enregistrer_nettoyage", {p})); },
+    async nettoyerCaptures(){
+      // la base prépare la liste (captures des dossiers archivés, fichiers inutilisés), le navigateur de l'admin efface
+      const r = ok(await sb.rpc("nettoyage_captures"));
+      const fichiers = Array.isArray(r && r.fichiers) ? r.fichiers.filter(c => typeof c === "string" && /^[0-9a-f-]{36}\//.test(c)) : [];
+      let effaces = 0;
+      for (let i = 0; i < fichiers.length; i += 100){
+        try { const x = ok(await sb.storage.from("preuves").remove(fichiers.slice(i, i + 100))); effaces += x ? x.length : 0; } catch {}
+      }
+      return {dossiers: (r && r.dossiers) || 0, fichiers: effaces};
+    },
+    async lireAutomatismes(){ return ok(await sb.rpc("lire_automatismes")); },
+    async enregistrerAutomatismes(p){ ok(await sb.rpc("enregistrer_automatismes", {p})); },
+    async testerMp(){
+      const d = ok(await sb.rpc("tester_mp"));
+      if (d !== "envoye") return d;
+      for (let i = 0; i < 20; i++){
+        await new Promise(r => setTimeout(r, 1500));
+        const e = ok(await sb.rpc("etat_test_mp"));
+        if (e === "fait" || e === "echec") return e;
+      }
+      return "lent";
+    },
+    async enregistrerLiaison(p){ ok(await sb.rpc("enregistrer_liaison", {p})); },
+    async testerLiaison(serveur){
+      const d = ok(await sb.rpc("tester_liaison", {p_serveur: serveur}));
+      if (d !== "demande") return {etat:d};
+      for (let i = 0; i < 14; i++){
+        await new Promise(r => setTimeout(r, i < 3 ? 400 : 800));
+        const l = ok(await sb.rpc("lire_test_liaison"));
+        if (l && l.etat !== "attente") return l;
+      }
+      return {etat:"echec"};
+    },
+    // rôles Discord : la base demande à Discord, puis on lit la réponse (quelques dixièmes de seconde)
+    async verifierRoles(){
+      const d = await sb.rpc("demander_roles_discord");
+      if (d.error) return "indisponible";
+      if (d.data !== "demande") return d.data;
+      for (let i = 0; i < 12; i++){
+        await new Promise(r => setTimeout(r, i < 3 ? 400 : 800));
+        const l = await sb.rpc("lire_roles_discord");
+        if (l.error) return "indisponible";
+        if (l.data !== "attente") return l.data;
+      }
+      return "echec";
+    },
     async mesPersonnages(){
       return toutes(() => sb.from("personnages").select("*, suivis(" + SEL_SUIVI_COURT + ")").eq("joueur_id", uid).order("cree_le").order("id"));
     },
@@ -1133,6 +1232,10 @@ function apiDemo(){
     pageReglement:{contenu:DEFAUT_REGLEMENT, modifie_le:t(48)},
     participants:[], avertissements:[],
     parametres:JSON.parse(JSON.stringify({grades:DEFAUT_GRADES, villages:DEFAUT_VILLAGES, accueil:DEFAUT_ACCUEIL, fond:{url:""}})),
+    nettoyage:{purge_captures_jours:30, inactif_jours:0, inactif_preavis:7},
+    automatismes:{mp_bienvenue:false, texte_bienvenue:"Bienvenue {pseudo} ! Ton accès au registre des suivis RP est ouvert. Commence par lire le règlement des suivis, puis crée le dossier de ton personnage.", mp_suivis:false, mp_valide:false,
+      rappel_staff:false, rappel_staff_jours:3, rappel_joueur:false, rappel_joueur_jours:4, recap:false, recap_jour:0, heure:18},
+    liaison:{serveur:"", acces:{actif:false, roles:[], retirer:true}, staff:{actif:false, roles:[], retirer:true}, admin:{actif:false, roles:[], retirer:true}, bloque:{actif:false, roles:[]}, noms_roles:{}},
     profils:[
       {id:"p-hyd", pseudo:"Hyd", avatar_url:null, est_staff:false, est_admin:false, est_fondateur:true, acces:"accepte", discord_id:"1", cree_le:t(900)},
       {id:"p-sato", pseudo:"Sato", avatar_url:null, est_staff:true, est_admin:true, est_fondateur:false, acces:"accepte", discord_id:"5", cree_le:t(880)},
@@ -1334,6 +1437,43 @@ function apiDemo(){
       return copie(db.messages.filter(m => m.suivi_id === sid).sort((a,b) => a.id - b.id)); },
     async profils(ids){ return copie(Object.fromEntries(db.profils.filter(p => ids.includes(p.id)).map(p => [p.id, p]))); },
     async profil(pid){ await attendre(); return copie(db.profils.find(p => p.id === pid) || null); },
+    async verifierRoles(){ return "non_configure"; },
+    async lireLiaison(){ await attendre(); if (!fondateur()) refus(); return copie({...db.liaison, jeton:true}); },
+    async wipePersonnage(id){ await attendre(); const p = db.personnages.find(x => x.id === id);
+      if (!p) throw new Error("Dossier introuvable."); if (p.joueur_id !== moiId && !estStaffP(moi())) throw new Error("Ce dossier n'est pas à toi.");
+      if (p.etat !== "actif") throw new Error("Ce dossier est déjà archivé.");
+      p.etat = "mort"; p.archive_le = new Date().toISOString(); p.archive_par = estStaffP(moi()) ? "staff" : "joueur"; noter("etat_personnage", nomPerso(p), "mort"); },
+    async codeRoblox(){ await attendre(); return String(Math.floor(100000 + Math.random() * 900000)); },
+    async choisirPrincipal(id){ await attendre(); const p = db.personnages.find(x => x.id === id);
+      if (!p) throw new Error("Dossier introuvable."); if (p.joueur_id !== moiId && !estStaffP(moi())) throw new Error("Ce dossier n'est pas à toi.");
+      if (p.etat !== "actif") throw new Error("Un dossier archivé ne peut pas être le perso principal.");
+      db.personnages.forEach(x => { if (x.joueur_id === p.joueur_id) x.principal = x.id === id; }); },
+    async resynchroniserTous(){ await attendre(); if (!fondateur()) refus(); return db.profils.length; },
+    async delierRoblox(){ await attendre(); const m = moi(); m.roblox_id = null; m.roblox_pseudo = null; },
+    async lireNettoyage(){ await attendre(); if (!admin()) refus(); return copie({...db.nettoyage, roblox_cle:true, comptes_relies:db.profils.filter(p => p.roblox_id).length, archives:db.personnages.filter(p => p.etat !== "actif").length}); },
+    async enregistrerNettoyage(p){ await attendre(); if (!admin()) refus();
+      if (p.inactif_jours && p.inactif_jours < 7) throw new Error("Le délai d'inactivité doit faire au moins 7 jours (ou 0 pour désactiver).");
+      if (p.inactif_jours && p.inactif_preavis >= p.inactif_jours) throw new Error("L'avertissement doit partir avant la suppression : préavis plus court que le délai.");
+      db.nettoyage = copie(p); noter("parametre_modifie", "Nettoyage des dossiers", ""); },
+    async nettoyerCaptures(){ await attendre(); if (!admin()) refus(); return {dossiers:0, fichiers:0}; },
+    async lireAutomatismes(){ await attendre(); if (!admin()) refus(); return copie({...db.automatismes, jeton:true, site:true, cron:true}); },
+    async enregistrerAutomatismes(p){ await attendre(); if (!admin()) refus();
+      const t = String(p.texte_bienvenue || "").trim(); if (t.length < 10 || t.length > 1500) throw new Error("Le message de bienvenue doit faire entre 10 et 1500 caractères.");
+      db.automatismes = copie({...p, texte_bienvenue:t}); noter("parametre_modifie", "Automatismes Discord", ""); },
+    async testerMp(){ await attendre(); await attendre(); return "fait"; },
+    async enregistrerLiaison(p){ await attendre(); if (!fondateur()) refus();
+      if (!/^\d{5,25}$/.test(p.serveur) && ["acces", "staff", "admin", "bloque"].some(k => p[k].actif)) throw new Error("Indique d'abord l'identifiant du serveur Discord.");
+      db.liaison = copie(p); noter("parametre_modifie", "Liaison Discord", ""); },
+    async testerLiaison(serveur){ await attendre(); await attendre();
+      const salons = [{id:"720000000000000001", nom:"annonces"}, {id:"720000000000000002", nom:"mémorial"}, {id:"720000000000000003", nom:"suivis-validés"}];
+      if (!/^\d{5,25}$/.test(serveur)) return {etat:"serveur_invalide"};
+      return {etat:"ok", serveur:"Atome RP (démo)", serveur_id:serveur, roles:[
+        {id:"710000000000000001", nom:"Fondateur", couleur:0xc4912f, position:9}, {id:"710000000000000002", nom:"Admin", couleur:0x9b59b6, position:8},
+        {id:"710000000000000003", nom:"Staff", couleur:0x965ae8, position:7}, {id:"710000000000000004", nom:"Modérateur", couleur:0x3498db, position:6},
+        {id:"710000000000000005", nom:"Whitelist", couleur:0x2ecc71, position:5}, {id:"710000000000000006", nom:"Ancien", couleur:0x1abc9c, position:4},
+        {id:"710000000000000007", nom:"Sanctionné", couleur:0xe74c3c, position:3}, {id:"710000000000000008", nom:"Suivis Atome RP", couleur:0, position:2, gere:true},
+        {id:"710000000000000011", nom:"Genin", couleur:0x95a5a6, position:1}, {id:"710000000000000012", nom:"Chuunin", couleur:0x95a5a6, position:1},
+        {id:"710000000000000021", nom:"Suna", couleur:0xe6b35a, position:1}, {id:"710000000000000022", nom:"Konoha", couleur:0x4caf7a, position:1}], salons}; },
     async envoyer(sid, contenu){ await attendre(); const s = db.suivis.find(x => x.id === sid); if (!s || !peutVoirSuivi(s)) refus();
       const m = {id:++msgSeq, suivi_id:sid, auteur_id:moiId, genre:"message", contenu, cree_le:maintenant()};
       pousserMessage(m); s.derniere_activite = m.cree_le; s.dernier_auteur = moiId; return copie(m); },
@@ -1648,7 +1788,7 @@ function pageConnexion(){
     el("h1", {text:ACCUEIL.titre}),
     ACCUEIL.phrase ? el("p", {class:"intro", text:ACCUEIL.phrase}) : null,
     bouton,
-    el("p", {class:"note", style:"font-size:13px;color:var(--texte3);margin:14px 0 0", text: API.estDemo ? "Le site n'est pas encore relié à Supabase : tu explores une démonstration." : "Le site récupère seulement ton identifiant, ton pseudo et ton avatar Discord."}),
+    el("p", {class:"note", style:"font-size:13px;color:var(--texte3);margin:14px 0 0", text: API.estDemo ? "Le site n'est pas encore relié à Supabase : tu explores une démonstration." : "Le site récupère ton identifiant, ton pseudo et ton avatar Discord, et vérifie tes rôles sur le serveur."}),
     el("p", {class:"note", style:"font-size:13px;margin:6px 0 0"}, el("a", {href:"#/reglement", text:"Règlement des suivis"}), " · ", el("a", {href:"#/confidentialite", text:"Confidentialité"})),
     el("div", {class:"cartes-hub"}, ACCUEIL.cartes.map(c => carte(c.icone, c.titre, c.texte)))), {scene:true});
 }
@@ -1656,14 +1796,22 @@ function pageConnexion(){
 /* ---------- compte pas encore whitelisté ---------- */
 function pageAttente(){
   const refuse = ETAT.moi.acces === "refuse";
+  const r = VERIF_ROLES.resultat;
+  const avecRoles = !!r && !["non_configure", "indisponible"].includes(r);
+  const raison = {non_membre:"Ton compte n'est pas sur le serveur Discord d'Atome RP.", ok:"Tu n'as pas encore le rôle whitelist sur le Discord.",
+    recent:"Vérification faite il y a quelques secondes. Réessaie dans un instant.", echec:"Discord n'a pas répondu. Réessaie dans un instant.",
+    config:"La vérification Discord est mal réglée. Préviens le staff."}[r] || "";
   const logoGrand = logo(); logoGrand.classList.add("gros-logo");
   cadre(el("section", {class:"hub"},
     logoGrand,
     el("h1", {text: refuse ? "Accès refusé" : "Accès en attente"}),
     el("p", {class:"intro", text: refuse
       ? "Ton compte Discord « " + ETAT.moi.pseudo + " » n'a pas été accepté. Si c'est une erreur, contacte le staff sur le Discord."
-      : "Bienvenue " + ETAT.moi.pseudo + " ! Ton compte doit être whitelisté par le staff avant que tu puisses créer tes dossiers. Passe ta whitelist sur le Discord, puis reviens ici."}),
-    el("button", {class:"btn plein grand", onclick: () => demarrer(), text:"Vérifier à nouveau"}),
+      : avecRoles
+        ? "Bienvenue " + ETAT.moi.pseudo + " ! L'accès au site est réservé aux membres whitelistés. Passe ta whitelist sur le Discord : dès que tu as le rôle, clique sur « Vérifier à nouveau »."
+        : "Bienvenue " + ETAT.moi.pseudo + " ! Ton compte doit être whitelisté par le staff avant que tu puisses créer tes dossiers. Passe ta whitelist sur le Discord, puis reviens ici."}),
+    refuse || !raison ? null : el("p", {class:"note", style:"font-size:14px;font-weight:600;margin:6px 0 18px;color:var(--texte2)", text:raison}),
+    el("button", {class:"btn plein grand", onclick: e => { e.currentTarget.disabled = true; e.currentTarget.textContent = "Vérification…"; demarrer(true); }, text:"Vérifier à nouveau"}),
     el("p", {class:"note", style:"font-size:13px;color:var(--texte3);margin:14px 0 0", text:"Ton pseudo Discord : " + ETAT.moi.pseudo}),
     refuse ? null : el("p", {class:"note", style:"font-size:14px;margin:10px 0 0"}, "En attendant, lis le ", el("a", {href:"#/reglement", text:"règlement des suivis"}), ".")), {scene:true});
 }
@@ -1811,8 +1959,39 @@ async function pageMesDossiers(){
       return;
     }
     const urls = await urlsPortraits(persos);
-    zone.append(el("div", {class:"grille-persos"}, persos.map(p => carteDossier(p, urls))));
+    zone.append(carteRoblox(), el("div", {class:"grille-persos"}, persos.map(p => carteDossier(p, urls))));
   } catch (e){ remplir(zone, etatVide("Impossible de charger tes dossiers", messageErreur(e))); }
+}
+/* compte Roblox relié : prouvé par un code tapé en jeu (le serveur Roblox donne le vrai compte) */
+function carteRoblox(){
+  const m = ETAT.moi;
+  const carte = el("div", {class:"carte-roblox"});
+  const dessiner = () => remplir(carte,
+    el("div", {class:"txt"}, el("b", {text: m.roblox_id ? "Compte Roblox relié : " + (m.roblox_pseudo || m.roblox_id) : "Compte Roblox non relié"}),
+      m.roblox_id ? "Quand ton perso est wipe en jeu, son dossier passe en archive tout seul."
+                  : "Relie ton compte pour que le wipe en jeu archive ton dossier tout seul. Il suffit de taper un code en jeu."),
+    m.roblox_id
+      ? el("button", {class:"btn petit discret", onclick: async () => {
+          if (!await confirmer("Retirer le lien avec Roblox ?", "Le jeu ne pourra plus archiver tes dossiers tout seul. Tu pourras le relier à nouveau avec un code.", "Retirer")) return;
+          try { await API.delierRoblox(); m.roblox_id = null; m.roblox_pseudo = null; dessiner(); } catch (e){ toast(messageErreur(e), "err"); }
+        }, text:"Retirer le lien"})
+      : el("button", {class:"btn petit plein", onclick: async e => {
+          const b = e.currentTarget; b.disabled = true;
+          let code;
+          try { code = await API.codeRoblox(); } catch (err){ toast(messageErreur(err), "err"); b.disabled = false; return; }
+          b.disabled = false;
+          fenetre("Relier mon compte Roblox", fermer => el("div", {},
+            el("p", {style:"margin:0;color:var(--texte2)", text:"Dans Atome RP, tape cette commande dans le chat :"}),
+            el("div", {class:"code-roblox", text:"/lier " + code}),
+            el("p", {style:"margin:0 0 16px;font-size:14px;color:var(--texte3)", text:"Le code marche 10 minutes. C'est le serveur du jeu qui confirme ton vrai compte Roblox : personne ne peut relier le compte d'un autre."}),
+            el("div", {class:"actions-bas"},
+              el("button", {class:"btn plein", onclick: async () => {
+                try { const moi = await API.moi(); if (moi && moi.roblox_id){ Object.assign(m, moi); fermer(); dessiner(); toast("Compte Roblox relié : " + (moi.roblox_pseudo || moi.roblox_id) + ".", "ok"); }
+                      else toast("Pas encore relié : tape la commande en jeu, puis réessaie.", "err"); } catch (err){ toast(messageErreur(err), "err"); }
+              }, text:"C'est fait, vérifier"}))));
+        }, text:"Relier mon compte Roblox"}));
+  dessiner();
+  return carte;
 }
 function carteDossier(p, urls){
   const c = compterStatuts(p.suivis);
@@ -1821,7 +2000,8 @@ function carteDossier(p, urls){
     el("div", {class:"filigrane"}, iconeVillage(p.village)),
     medaillonPerso(p, urls),
     el("div", {class:"nom"}, emblemeClan(p.clan, 24), nomPerso(p)),
-    el("div", {class:"meta"}, el("span", {class:"etiquette", text:p.grade}), el("span", {class:"village-nom"}, iconeVillage(p.village), p.village), badgeEtat(p)),
+    el("div", {class:"meta"}, el("span", {class:"etiquette", text:p.grade}), el("span", {class:"village-nom"}, iconeVillage(p.village), p.village), badgeEtat(p),
+      p.principal && (p.etat || "actif") === "actif" ? el("span", {class:"etiquette principal", text:"Principal"}) : null),
     p.joueur && p.joueur_id !== ETAT.moi.id ? el("span", {class:"joueur"}, avatar(p.joueur, true), p.joueur.pseudo) : null,
     nouveaux ? el("span", {class:"nouveau", text: nouveaux + (nouveaux > 1 ? " nouvelles réponses" : " nouvelle réponse")}) : null,
     el("div", {class:"chiffres"},
@@ -1868,8 +2048,8 @@ async function pageDossier(id){
     vider(liste);
     const vis = suivis.filter(s => filtre === "tous" || s.genre === filtre);
     if (!vis.length){
-      liste.append(etatVide(suivis.length ? "Rien dans cette catégorie" : "Aucun suivi déposé", estMien ? "Dépose ton premier suivi : un entraînement, une mission, une scène ou une demande de grade." : "Ce joueur n'a encore rien déposé.",
-        estMien && !suivis.length ? el("a", {class:"btn plein", href:"#/nouveau/" + perso.id, text:"Déposer un suivi"}) : null, filtre !== "tous" ? cat(filtre).icone : "parchemin"));
+      liste.append(etatVide(suivis.length ? "Rien dans cette catégorie" : "Aucun suivi déposé", !actif ? "Ce dossier est archivé : plus aucun suivi ne peut y être déposé." : estMien ? "Dépose ton premier suivi : un entraînement, une mission, une scène ou une demande de grade." : "Ce joueur n'a encore rien déposé.",
+        estMien && actif && !suivis.length ? el("a", {class:"btn plein", href:"#/nouveau/" + perso.id, text:"Déposer un suivi"}) : null, filtre !== "tous" ? cat(filtre).icone : "parchemin"));
       return;
     }
     listePages(liste, vis, s => ligneSuivi(s));
@@ -1891,12 +2071,27 @@ async function pageDossier(id){
           el("div", {class:"meta", style:"margin-top:22px"},
             el("span", {class:"etiquette", text:perso.grade}),
             el("span", {class:"village-nom"}, iconeVillage(perso.village), perso.village), badgeEtat(perso),
+            perso.principal && actif ? el("span", {class:"etiquette principal", title:"Son grade, son village et son nom servent sur Discord", text:"Perso principal"}) : null,
             perso.joueur ? el("span", {class:"joueur"}, avatar(perso.joueur, true), perso.joueur.pseudo) : null,
             estStaff && !estMien && perso.joueur ? boutonAvertissements(perso.joueur, nbAvert, () => pageDossier(id)) : null))),
       el("div", {style:"display:flex;flex-direction:column;gap:8px;align-items:flex-end"},
         estMien && actif ? el("a", {class:"btn plein", href:"#/nouveau/" + perso.id, text:"Déposer un suivi"}) : null,
         (estMien || estStaff) ? el("button", {class:"btn discret petit", onclick: () => formPersonnage(perso, () => pageDossier(id)), text:"Modifier le dossier"}) : null,
+        (estMien || estStaff) && actif && !perso.principal ? el("button", {class:"btn discret petit", title:"Son grade, son village et son nom servent sur Discord", onclick: async () => {
+          try { await API.choisirPrincipal(perso.id); toast(nomPerso(perso) + " est ton perso principal.", "ok"); pageDossier(id); } catch (err){ toast(messageErreur(err), "err"); }
+        }, text:"Choisir comme perso principal"}) : null,
+        (estMien || estStaff) && actif ? el("button", {class:"btn discret petit", onclick: async e => {
+          const ok = await confirmer("Déclarer " + nomPerso(perso) + " mort ?",
+            "Le dossier passe en archive : il reste lisible, mais plus aucun suivi ne pourra y être déposé. Le staff est prévenu. Ses captures seront effacées après le délai réglé par le staff. Seul le staff pourra le réactiver.", "Déclarer mort", "rouge");
+          if (!ok) return;
+          try { await API.wipePersonnage(perso.id); toast(nomPerso(perso) + " est archivé.", "ok"); pageDossier(id); } catch (err){ toast(messageErreur(err), "err"); }
+        }, text:"Déclarer mort (wipe)"}) : null,
         estAdminP(ETAT.moi) ? el("button", {class:"btn discret petit danger-texte", onclick: () => confirmerSuppressionPerso(perso, suivis.filter(s => !s.partage).length), text:"Supprimer le dossier"}) : null)),
+    !actif ? el("div", {class:"bandeau-archive"}, icone("mort"),
+      el("div", {}, el("b", {text:"Dossier archivé · " + (ETATS[perso.etat] || perso.etat)}),
+        (perso.archive_par ? ({joueur:"Déclaré par le joueur", staff:"Archivé par le staff", jeu:"Wipe en jeu"}[perso.archive_par] || "") : "")
+        + (perso.archive_le ? " le " + new Date(perso.archive_le).toLocaleDateString("fr-FR", {day:"numeric", month:"long", year:"numeric"}) : "")
+        + (perso.captures_effacees ? ". Les captures ont été effacées pour libérer de la place." : ". Plus aucun suivi ne peut y être déposé."))) : null,
     el("div", {class:"panneau bloc-resume"},
       perso.resume ? el("p", {text:perso.resume}) : null,
       el("div", {class:"chiffres"},
@@ -1947,7 +2142,13 @@ async function pageFormSuivi(persoId, suiviId){
   let genre = ancien ? ancien.genre : (choixCats[0] || DEFAUT_CATEGORIES[0]).code;
   let images = ancien ? ancien.images.map(c => ({chemin:c})) : [];
   let liens = ancien ? [...ancien.liens] : [];
+  const verif = {liste:null}; // liste de vérification, remplie plus bas
   const urls = ancien ? await API.urlsImages(ancien.images).catch(() => ({})) : {};
+  // premier suivi du joueur : on affiche le guide (sauf s'il l'a masqué)
+  let premier = false;
+  if (!ancien && memoire.lire("guide:masque") !== "1"){
+    try { const mes = await API.mesPersonnages(); premier = Array.isArray(mes) && mes.every(p => !(p.suivis || []).length); } catch {}
+  }
 
   const titre = el("input", {type:"text", maxlength:"120", value: ancien ? ancien.titre : "", placeholder:"Un titre court pour ton suivi"});
   const date = el("input", {type:"date", "aria-label":"Date de la scène", value: ancien ? (ancien.date_scene || "") : new Date().toISOString().slice(0,10), max:new Date().toISOString().slice(0,10)});
@@ -1969,8 +2170,8 @@ async function pageFormSuivi(persoId, suiviId){
   API.nomsPersonnages().then(l => remplir(listeNoms, (l || []).filter(x => x.nom !== nomPerso(perso)).map(x => el("option", {value:x.nom, label:x.village})))).catch(() => {});
   const participants = el("input", {type:"text", maxlength:"60", list:"liste-persos", placeholder:"Tape un nom RP (la liste propose les personnages du serveur), puis Entrée"});
   const pucesPart = el("div", {class:"puces", style:"margin-top:8px"});
-  const majPart = () => remplir(pucesPart, presents.map((n, i) => el("span", {class:"puce"}, n,
-    el("button", {type:"button", title:"Retirer", onclick: () => { presents.splice(i, 1); majPart(); sauverBrouillon(); }, text:"×"}))));
+  const majPart = () => (majVerif(), remplir(pucesPart, presents.map((n, i) => el("span", {class:"puce"}, n,
+    el("button", {type:"button", title:"Retirer", onclick: () => { presents.splice(i, 1); majPart(); sauverBrouillon(); }, text:"×"})))));
   const ajouterPresent = () => {
     const v = participants.value.trim().replace(/,/g, " ");
     if (v && !presents.includes(v) && presents.join(", ").length + v.length < 990){ presents.push(v); majPart(); sauverBrouillon(); }
@@ -1983,8 +2184,8 @@ async function pageFormSuivi(persoId, suiviId){
   const champLien = el("input", {type:"url", placeholder:"https://youtu.be/… ou https://medal.tv/…"});
   const listeLiens = el("div", {class:"puces"});
   const erreurLien = el("div", {class:"erreur-champ"});
-  const dessinerLiens = () => remplir(listeLiens, liens.map((l, i) => el("span", {class:"puce"}, l.length > 46 ? l.slice(0,44) + "…" : l,
-    el("button", {type:"button", title:"Retirer", onclick: () => { liens.splice(i,1); dessinerLiens(); }, text:"×"}))));
+  const dessinerLiens = () => (majVerif(), remplir(listeLiens, liens.map((l, i) => el("span", {class:"puce"}, l.length > 46 ? l.slice(0,44) + "…" : l,
+    el("button", {type:"button", title:"Retirer", onclick: () => { liens.splice(i,1); dessinerLiens(); }, text:"×"})))));
   const ajouterLien = () => {
     const v = champLien.value.trim(); erreurLien.textContent = "";
     if (!v) return;
@@ -1998,9 +2199,9 @@ async function pageFormSuivi(persoId, suiviId){
   const vignettes = el("div", {class:"vignettes"});
   const erreurImg = el("div", {class:"erreur-champ"});
   const entreeFichier = el("input", {type:"file", accept:"image/png,image/jpeg,image/webp,image/gif", multiple:true, class:"cache"});
-  const dessinerImages = () => remplir(vignettes, images.map((im, i) => el("div", {class:"vignette"},
+  const dessinerImages = () => (majVerif(), remplir(vignettes, images.map((im, i) => el("div", {class:"vignette"},
     el("img", {src: im.apercu || urls[im.chemin] || "", alt:"Capture " + (i+1)}),
-    el("button", {type:"button", class:"x", title:"Retirer", onclick: () => { images.splice(i,1); dessinerImages(); }, text:"×"}))));
+    el("button", {type:"button", class:"x", title:"Retirer", onclick: () => { images.splice(i,1); dessinerImages(); }, text:"×"})))));
   const ajouterFichiers = async fichiers => {
     erreurImg.textContent = "";
     for (const brut of fichiers){
@@ -2046,7 +2247,32 @@ async function pageFormSuivi(persoId, suiviId){
     libChamp.textContent = c.champ;
     technique.placeholder = c.code === "entrainement" ? "Ex. Katon : Gōkakyū" : "";
     remplir(zoneSpec, c.monte_grade ? champGrade : null, c.champ ? champTechnique : null, c.avec_rang ? champRang : null);
+    majVerif();
   };
+  // liste de vérification avant l'envoi : se coche toute seule pendant que le joueur remplit
+  function majVerif(){
+    if (!verif.liste) return;
+    const c = cat(genre), n = recit.value.trim().length, m = minRecit();
+    const items = [
+      ["Un titre", titre.value.trim().length >= 3],
+      ["La date de la scène", !!date.value],
+      ["Un récit d'au moins " + m + " caractères" + (n < m ? " (" + n + ")" : ""), n >= m],
+      c.captures_min ? [c.captures_min + " capture" + (c.captures_min > 1 ? "s" : "") + " au moins", images.length >= c.captures_min]
+                     : ["Une preuve : capture ou vidéo", images.length + liens.length > 0, true],
+      c.avec_rang ? ["Le rang de la mission", !!rangSel.value] : null,
+      c.champ ? ["Le champ « " + c.champ + " »", !!technique.value.trim()] : null,
+      ["Les joueurs présents", presents.length > 0, true]].filter(Boolean);
+    remplir(verif.liste, items.map(([t, ok, conseil]) => el("div", {class:"verif-item" + (ok ? " ok" : "") + (conseil ? " conseil" : "")},
+      el("span", {class:"rond", "aria-hidden":"true", text:"✓"}), el("span", {}, t, conseil ? el("span", {style:"color:var(--texte3)", text:" · conseillé"}) : null))));
+  }
+  const EXEMPLE = {titre:"Premiers pas sur l'eau au bord du fleuve",
+    recit:"Au lever du jour, Sora rejoint le petit fleuve qui longe le terrain d'entraînement. Son sensei lui a demandé de tenir debout sur l'eau avant la fin de la semaine.\n\n- Concentre ton chakra sous tes pieds, pas dans tes épaules, lui rappelle-t-il.\n\nLes premiers essais finissent dans l'eau froide. Au bout d'une heure, Sora tient quelques secondes, puis une minute entière en respirant lentement.\n\n> Trop de chakra et je glisse, pas assez et je coule. Tout est dans le dosage.\n\nIl termine épuisé mais tient debout jusqu'à l'autre rive. Il note ce qu'il a compris : garder un flux régulier plutôt que forcer.",
+    preuves:"2 captures : Sora sur l'eau, et le sensei qui observe depuis la rive. Joueur présent : le sensei (nom RP de son personnage)."};
+  const voirExemple = () => fenetre("Exemple de suivi réussi", () => el("div", {},
+    el("p", {style:"margin:0 0 8px;font-size:14px;color:var(--texte2)", text:"Type : Entraînement · Titre : " + EXEMPLE.titre}),
+    el("div", {class:"exemple-guide", text:EXEMPLE.recit}),
+    el("p", {style:"margin:12px 0 0;font-size:14px;color:var(--texte2)", text:"Preuves : " + EXEMPLE.preuves}),
+    el("p", {style:"margin:12px 0 0;font-size:14px"}, "Ce qui le rend bon : on sait ", el("b", {text:"où"}), ", ", el("b", {text:"avec qui"}), ", ", el("b", {text:"ce que le personnage fait"}), " et ", el("b", {text:"ce qu'il en retire"}), ". Les captures prouvent la scène.")));
   choixCats.forEach(g => boutonsGenre.append(el("button", {type:"button", "data-g":g.code, onclick: () => { genre = g.code; majGenre(); sauverBrouillon(); }},
     icone(g.icone), el("div", {class:"g1", text:g.nom}), el("div", {class:"g2", text:g.aide}))));
   majGenre();
@@ -2098,6 +2324,7 @@ async function pageFormSuivi(persoId, suiviId){
       el("div", {class:"champ"}, el("span", {class:"label"}, "Captures d'écran ", el("span", {class:"aide", text:"· facultatif, tu peux aussi coller une image (Ctrl+V)"})), zoneImg, entreeFichier, vignettes, erreurImg),
       el("div", {class:"champ", style:"margin-bottom:6px"}, el("span", {class:"label"}, "Liens vidéo ", el("span", {class:"aide", text:"· YouTube, Medal, clip Discord… (5 max)"})),
         el("div", {class:"ligne-ajout"}, champLien, el("button", {type:"button", class:"btn petit", onclick: ajouterLien, text:"Ajouter"})), erreurLien, listeLiens)),
+    el("div", {class:"verif-envoi"}, el("b", {class:"t", text:"Avant d'envoyer"}), verif.liste = el("div", {class:"verif-liste", "aria-live":"polite"})),
     el("div", {class:"actions-bas", style:"margin-top:18px;align-items:center"}, erreur,
       el("a", {class:"btn discret", href: ancien ? "#/suivi/" + ancien.id : "#/dossier/" + perso.id, text:"Annuler"}), envoyer));
 
@@ -2110,6 +2337,19 @@ async function pageFormSuivi(persoId, suiviId){
       rang:rangSel.value, grade:gradeSel.value, recit:recit.value, presents, liens, le:new Date().toISOString()})), 400);
   }
   form.addEventListener("input", sauverBrouillon);
+  form.addEventListener("input", majVerif); form.addEventListener("change", majVerif);
+  majVerif();
+  const guide = premier ? el("section", {class:"guide-premier"},
+    el("h2", {text:"Ton premier suivi"}),
+    el("p", {style:"margin:0;font-size:14px;color:var(--texte2)", text:"Un suivi raconte une scène jouée en RP pour que le staff la valide. Quatre étapes :"}),
+    el("ol", {}, el("li", {text:"Choisis le type : entraînement, mission, scène…"}),
+      el("li", {text:"Raconte la scène : où, quand, avec qui, ce que ton personnage fait et ce qu'il en retire."}),
+      el("li", {text:"Ajoute des preuves : captures d'écran ou lien vidéo, et les joueurs présents."}),
+      el("li", {text:"Vérifie la liste « Avant d'envoyer » en bas, puis envoie. Le staff te répond sur la page du suivi."})),
+    el("div", {style:"display:flex;gap:10px;flex-wrap:wrap"},
+      el("button", {class:"btn petit plein", type:"button", onclick: voirExemple, text:"Voir un exemple"}),
+      el("a", {class:"btn petit", href:"#/reglement", target:"_blank", rel:"noopener", text:"Règlement des suivis"}),
+      el("button", {class:"btn petit discret", type:"button", onclick: e => { memoire.ecrire("guide:masque", "1"); e.currentTarget.closest(".guide-premier").remove(); }, text:"Ne plus afficher"}))) : null;
   let bandeauBrouillon = null;
   try {
     const b = JSON.parse(memoire.lire(cleBrouillon) || "null");
@@ -2129,7 +2369,7 @@ async function pageFormSuivi(persoId, suiviId){
     el("div", {class:"entete-page"}, el("div", {},
       el("h1", {class:"titre p3", text: ancien ? "Corriger le suivi" : "Déposer un suivi"}),
       el("p", {class:"sous", text: "Pour " + nomPerso(perso) + " · " + perso.village + ". Le staff sera prévenu et pourra te répondre directement sur la page du suivi. Ton texte est gardé en brouillon si tu quittes la page."}))),
-    bandeauBrouillon, form);
+    bandeauBrouillon, guide, form);
 }
 
 /* ---------- page d'un suivi ---------- */
@@ -2582,6 +2822,9 @@ async function pageMembres(){
           estStaffP(m) ? el("a", {href:"#/equipe/" + m.id, style:"font-weight:700;color:var(--texte)", text:m.pseudo}) : el("div", {style:"font-weight:700", text:m.pseudo}),
           el("div", {class:"meta", style:"margin-top:4px"}, badgeRole(m), moi ? el("span", {text:"(toi)"}) : null,
             !estStaffP(m) && m.acces !== "accepte" ? el("span", {class:"badge " + (m.acces === "refuse" ? "change" : "wait"), text: m.acces === "refuse" ? "Accès refusé" : "Accès en attente"}) : null,
+            m.roblox_id ? el("span", {class:"etiquette", title:"Compte Roblox vérifié en jeu", text:"Roblox : " + (m.roblox_pseudo || m.roblox_id)}) : null,
+            m.admin_par_role || m.staff_par_role || m.acces_par_role ? el("span", {class:"etiquette discord", title:"Donné par un rôle sur le serveur Discord : se retire sur Discord",
+              text: m.admin_par_role ? "Admin via Discord" : m.staff_par_role ? "Staff via Discord" : m.acces === "refuse" ? "Bloqué via Discord" : "Accès via Discord"}) : null,
             moi || estStaffP(m) ? null : boutonAvertissements(m, avert[m.id], majAvert))),
         el("div", {style:"display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end"}, boutons));
     }, () => etatVide("Personne", "Aucun membre ne correspond.", null, "ninja"));
@@ -2735,11 +2978,14 @@ async function pageReglages(){
   const LIB = {acces:"a changé l'accès de", staff_donne:"a donné le staff à", staff_retire:"a retiré le staff à", admin_donne:"a nommé admin", admin_retire:"a retiré le grade admin à",
     categorie_creee:"a créé la catégorie", categorie_modifiee:"a modifié la catégorie", clan_ajoute:"a ajouté le clan", clan_modifie:"a modifié le clan", etat_personnage:"a changé l'état de", personnage_supprime:"a supprimé le dossier de", parametre_modifie:"a modifié", renommage:"a renommé", participant_ajoute:"a rattaché", participant_retire:"a détaché",
     avertissement:"a averti", avertissement_retire:"a retiré un avertissement de", page_modifiee:"a modifié la page"};
+  const ROLE_LIB = {acces_accepte:"accès donné à", acces_retire:"accès retiré à", acces_bloque:"accès bloqué pour", acces_debloque:"blocage levé pour", staff_donne:"grade Staff donné à", staff_retire:"grade Staff retiré à", admin_donne:"grade Admin donné à", admin_retire:"grade Admin retiré à"};
   const DET = {accepte:"accepté", refuse:"refusé", en_attente:"en attente", actif:"actif", mort:"mort en RP", retire:"retiré"};
   const blocJournal = el("div", {class:"panneau journal"});
   listePages(blocJournal, journal, j => el("div", {class:"ligne-journal"},
     el("time", {text:heure(j.cree_le)}),
-    j.action === "compte_supprime" ? el("span", {text:"Un joueur a supprimé son compte et toutes ses données."}) : el("span", {}, el("b", {text:(noms[j.acteur] || {}).pseudo || "Système"}), " " + (LIB[j.action] || j.action) + " ", el("b", {text:j.cible}), j.details ? (/^participant_/.test(j.action) ? (j.action === "participant_ajoute" ? " à la scène « " : " de la scène « ") + j.details + " »" : " · " + (DET[j.details] || j.details)) : "")),
+    j.action === "compte_supprime" ? el("span", {text:"Un joueur a supprimé son compte et toutes ses données."})
+    : !j.acteur && j.details === "rôle Discord" ? el("span", {}, el("b", {text:"Rôle Discord"}), " · " + (ROLE_LIB[j.action] || j.action) + " ", el("b", {text:j.cible}))
+    : el("span", {}, el("b", {text:(noms[j.acteur] || {}).pseudo || "Système"}), " " + (LIB[j.action] || j.action) + " ", el("b", {text:j.cible}), j.details ? (/^participant_/.test(j.action) ? (j.action === "participant_ajoute" ? " à la scène « " : " de la scène « ") + j.details + " »" : " · " + (DET[j.details] || j.details)) : "")),
     () => el("p", {class:"aide-decision", style:"margin:0", text:"Rien pour l'instant."}), 30);
 
 
@@ -2873,6 +3119,254 @@ async function pageReglages(){
       sauverParam("villages", liste.concat([{nom:n, icone:ic.valeur()}]), "Village " + n + " ajouté.");
     }}, ic.bouton, nom, el("button", {class:"btn plein petit", type:"submit", text:"Ajouter le village"}), ic.grille));
   }
+  // ---------- liaison Discord (fondateur) ----------
+  const blocLiaison = el("div");
+  async function dessinerLiaison(){
+    if (!ETAT.moi.est_fondateur) return;
+    let L;
+    try { L = await API.lireLiaison(); } catch (e){ remplir(blocLiaison, etatVide("Liaison Discord indisponible", messageErreur(e) + " As-tu lancé la mise à jour de la base (maj_site.sql) ?")); return; }
+    const etat = {serveur:L.serveur || "", noms:{...(L.noms_roles || {})}, roles:null, serveurNom:""};
+    const PARTIES = [
+      {cle:"acces", titre:"Accès au site", aide:"Un de ces rôles suffit pour entrer sur le site, sans attendre le staff.", retirer:"Remettre en attente quand le rôle est perdu"},
+      {cle:"staff", titre:"Grade Staff", aide:"Un de ces rôles donne le grade Staff sur le site.", retirer:"Retirer le grade quand le rôle est perdu"},
+      {cle:"admin", titre:"Grade Admin", aide:"Un de ces rôles donne le grade Admin sur le site. Choisis-les avec soin.", retirer:"Retirer le grade quand le rôle est perdu"},
+      {cle:"bloque", titre:"Rôles bloqués", aide:"Un de ces rôles refuse l'accès, même avec un rôle d'accès (ex. sanction). Le refus se lève quand le rôle part."}];
+    const reglage = {};
+    PARTIES.forEach(p => { const v = L[p.cle] || {}; reglage[p.cle] = {actif:!!v.actif, roles:Array.isArray(v.roles) ? v.roles.slice() : [], retirer: v.retirer !== false}; });
+    const plus = {
+      grades: {actif:!!(L.grades && L.grades.actif), roles:{...((L.grades && L.grades.roles) || {})}},
+      villages: {actif:!!(L.villages && L.villages.actif), roles:{...((L.villages && L.villages.roles) || {})}},
+      dossier: {actif:!!(L.dossier && L.dossier.actif), role:(L.dossier && L.dossier.role) || ""},
+      surnom: {actif:!!(L.surnom && L.surnom.actif)},
+      memorial: {actif:!!(L.memorial && L.memorial.actif), salon:(L.memorial && L.memorial.salon) || ""}};
+    let salons = null;
+    const grillePlus = el("div", {class:"grille-liaison"});
+    // un rôle à choisir : liste des rôles si le test les a chargés, sinon identifiant à coller
+    const choixRole = (valeur, quand, nom) => {
+      if (etat.roles){
+        const sel = el("select", {"aria-label":nom}, el("option", {value:"", text:"Aucun"}),
+          etat.roles.filter(r => !r.gere).map(r => el("option", {value:r.id, selected: r.id === valeur, text:r.nom})),
+          valeur && !etat.roles.some(r => r.id === valeur) ? el("option", {value:valeur, selected:true, text:"Rôle supprimé (" + valeur + ")"}) : null);
+        sel.addEventListener("change", () => quand(sel.value)); return sel;
+      }
+      const champ = el("input", {type:"text", inputmode:"numeric", maxlength:"25", value:valeur, placeholder:"Identifiant du rôle", "aria-label":nom, title: valeur && etat.noms[valeur] ? etat.noms[valeur] : null});
+      champ.addEventListener("change", () => quand(champ.value.trim())); return champ;
+    };
+    const blocPlus = (cle, titre, aide, ...corps) => {
+      const R = plus[cle];
+      const c = el("input", {type:"checkbox", checked:R.actif, "aria-label":"Activer : " + titre});
+      c.addEventListener("change", () => { R.actif = c.checked; dessinerPlus(); });
+      return el("div", {class:"bloc-liaison" + (R.actif ? "" : " eteint")},
+        el("div", {class:"tete"}, el("h3", {text:titre}), el("label", {class:"case"}, c, R.actif ? "Activé" : "Éteint")),
+        el("div", {class:"corps-liaison"}, el("p", {text:aide}), corps));
+    };
+    function dessinerPlus(){
+      const table = (cle, liste) => el("div", {class:"table-roles"}, liste.flatMap(nom => [el("span", {text:nom}),
+        choixRole(plus[cle].roles[nom] || "", v => { if (v) plus[cle].roles[nom] = v; else delete plus[cle].roles[nom]; }, "Rôle pour " + nom)]));
+      let choixSalon;
+      if (salons){
+        choixSalon = el("select", {"aria-label":"Salon du mémorial"}, el("option", {value:"", text:"Choisir un salon"}),
+          salons.map(x => el("option", {value:x.id, selected: x.id === plus.memorial.salon, text:"# " + x.nom})));
+        choixSalon.addEventListener("change", () => { plus.memorial.salon = choixSalon.value; });
+      } else {
+        choixSalon = el("input", {type:"text", inputmode:"numeric", maxlength:"25", value:plus.memorial.salon, placeholder:"Identifiant du salon", "aria-label":"Salon du mémorial"});
+        choixSalon.addEventListener("change", () => { plus.memorial.salon = choixSalon.value.trim(); });
+      }
+      remplir(grillePlus,
+        blocPlus("grades", "Rôles de grade", "Le grade du perso principal donne ce rôle ; l'ancien rôle de grade est retiré.", table("grades", GRADES)),
+        blocPlus("villages", "Rôles de village", "Le village du perso principal donne ce rôle ; l'ancien est retiré.", table("villages", VILLAGES)),
+        blocPlus("dossier", "Rôle « dossier actif »", "Donné quand le joueur a au moins un dossier actif, retiré quand il n'en a plus.",
+          choixRole(plus.dossier.role, v => { plus.dossier.role = v; }, "Rôle dossier actif")),
+        blocPlus("surnom", "Surnom RP", "Le bot renomme le joueur « Prénom Clan (pseudo) » d'après son perso principal (32 caractères au plus : sans le pseudo si c'est trop long). Discord ne permet pas de renommer le propriétaire du serveur, ni quelqu'un qui a un rôle plus haut que le bot."),
+        blocPlus("memorial", "Salon mémorial", "Quand un perso est déclaré mort, le bot l'annonce dans ce salon : grade, village, dates et techniques.", choixSalon));
+    }
+    const champServeur = el("input", {type:"text", inputmode:"numeric", maxlength:"25", value:etat.serveur, placeholder:"ex. 1234567890123456789", id:"liaison-serveur"});
+    const ligneEtat = el("p", {class:"liaison-etat"});
+    const grille = el("div", {class:"grille-liaison"});
+    const couleurRole = id => { const r = etat.roles && etat.roles.find(x => x.id === id); return r && r.couleur ? "#" + r.couleur.toString(16).padStart(6, "0") : null; };
+    const nomRole = id => (etat.roles && (etat.roles.find(x => x.id === id) || {}).nom) || etat.noms[id] || null;
+    const dessinerBlocs = () => remplir(grille, PARTIES.map(p => {
+      const R = reglage[p.cle];
+      const inter = el("input", {type:"checkbox", checked:R.actif, "aria-label":"Activer : " + p.titre});
+      inter.addEventListener("change", () => { R.actif = inter.checked; dessinerBlocs(); });
+      const puces = el("div", {class:"puces"}, R.roles.length ? R.roles.map(id => el("span", {class:"puce", title:id},
+          el("span", {class:"pastille-role", style: couleurRole(id) ? "background:" + couleurRole(id) : null}),
+          nomRole(id) || "Rôle " + id,
+          el("button", {type:"button", title:"Retirer ce rôle", "aria-label":"Retirer " + (nomRole(id) || id), onclick: () => { R.roles = R.roles.filter(x => x !== id); dessinerBlocs(); }, text:"×"})))
+        : [el("span", {style:"font-size:13px;color:var(--texte3)", text:"Aucun rôle choisi."})]);
+      let ajout;
+      if (etat.roles){
+        const libres = etat.roles.filter(r => !r.gere && !R.roles.includes(r.id));
+        const choix = el("select", {"aria-label":"Ajouter un rôle à " + p.titre}, el("option", {value:"", text: libres.length ? "Ajouter un rôle…" : "Tous les rôles sont déjà choisis"}), libres.map(r => el("option", {value:r.id, text:r.nom})));
+        choix.addEventListener("change", () => { if (choix.value){ R.roles.push(choix.value); dessinerBlocs(); } });
+        ajout = el("div", {class:"ajout-role"}, choix);
+      } else {
+        const champ = el("input", {type:"text", inputmode:"numeric", maxlength:"25", placeholder:"Identifiant du rôle", "aria-label":"Identifiant du rôle pour " + p.titre});
+        ajout = el("form", {class:"ajout-role", onsubmit: e => { e.preventDefault(); const v = champ.value.trim();
+          if (!/^\d{5,25}$/.test(v)) return toast("Un identifiant de rôle ne contient que des chiffres. Clic droit sur le rôle, Copier l'identifiant.", "err");
+          if (!R.roles.includes(v)) R.roles.push(v); dessinerBlocs(); }}, champ, el("button", {class:"btn petit", type:"submit", text:"Ajouter"}));
+      }
+      let caseRetirer = null;
+      if (p.retirer){
+        const c = el("input", {type:"checkbox", checked:R.retirer});
+        c.addEventListener("change", () => { R.retirer = c.checked; });
+        caseRetirer = el("label", {class:"case", style:"margin-top:12px"}, c, p.retirer);
+      }
+      return el("div", {class:"bloc-liaison" + (R.actif ? "" : " eteint")},
+        el("div", {class:"tete"}, el("h3", {text:p.titre}), el("label", {class:"case"}, inter, R.actif ? "Activé" : "Éteint")),
+        el("div", {class:"corps-liaison"}, el("p", {text:p.aide}), puces, ajout, caseRetirer));
+    }));
+    const MSG = {sans_jeton:"Le jeton du bot n'est pas encore dans le coffre de Supabase (guide, étape 7 bis).", serveur_invalide:"L'identifiant du serveur ne contient que des chiffres.",
+      trop_vite:"Attends quelques secondes avant de retester.", jeton:"Discord refuse le jeton du bot : il est faux ou a été réinitialisé. Remets le bon dans le coffre.",
+      absent:"Le bot n'est pas sur ce serveur, ou l'identifiant est faux. Invite le bot sur ton serveur (guide, étape 7 bis).", echec:"Discord n'a pas répondu. Réessaie dans un instant."};
+    const montrerEtat = (texte, genre) => { ligneEtat.className = "liaison-etat" + (genre ? " " + genre : ""); ligneEtat.textContent = texte; };
+    const boutonTest = el("button", {class:"btn", type:"button", text:"Tester et charger les rôles", onclick: async e => {
+      const b = e.currentTarget; b.disabled = true; montrerEtat("Test en cours…");
+      try {
+        const r = await API.testerLiaison(champServeur.value.trim());
+        if (r.etat === "ok"){
+          etat.roles = (r.roles || []).filter(x => x && x.id); etat.serveurNom = r.serveur;
+          etat.roles.forEach(x => { etat.noms[x.id] = x.nom; });
+          salons = Array.isArray(r.salons) && r.salons.length ? r.salons : null;
+          const inconnus = Object.values(reglage).flatMap(x => x.roles).filter(id => !etat.roles.some(x => x.id === id));
+          montrerEtat("Serveur « " + r.serveur + " » trouvé · " + etat.roles.filter(x => !x.gere).length + " rôles chargés." + (inconnus.length ? " Attention : " + inconnus.length + " rôle(s) choisi(s) n'existent plus sur le serveur." : ""), inconnus.length ? "err" : "ok");
+          dessinerBlocs(); dessinerPlus();
+        } else montrerEtat(MSG[r.etat] || "Test impossible.", "err");
+      } catch (err){ montrerEtat(messageErreur(err), "err"); }
+      b.disabled = false;
+    }});
+    const boutonSauver = el("button", {class:"btn plein", type:"button", text:"Enregistrer la liaison", onclick: async e => {
+      const b = e.currentTarget; b.disabled = true;
+      const choisis = new Set([...Object.values(reglage).flatMap(x => x.roles), ...Object.values(plus.grades.roles), ...Object.values(plus.villages.roles), plus.dossier.role]);
+      const noms = Object.fromEntries(Object.entries(etat.noms).filter(([id]) => choisis.has(id)));
+      try {
+        await API.enregistrerLiaison({serveur:champServeur.value.trim(), ...reglage, ...plus, noms_roles:noms});
+        toast("Liaison Discord enregistrée. Elle s'applique à chaque ouverture du site.", "ok");
+      } catch (err){ toast(messageErreur(err), "err"); }
+      b.disabled = false;
+    }});
+    remplir(blocLiaison, el("div", {class:"panneau"},
+      el("p", {style:"margin:0 0 14px;font-size:14px;color:var(--texte2)", text:"Le site lit les rôles de chaque joueur sur ton serveur Discord quand il ouvre le site. Ce que le staff décide à la main reste prioritaire : un compte refusé à la main reste refusé. Éteindre une partie ne retire rien à personne. Ton grade de fondateur n'est jamais touché."}),
+      L.jeton ? el("p", {class:"liaison-etat ok", style:"margin:0 0 14px", text:"Jeton du bot : présent dans le coffre de Supabase."})
+              : el("p", {class:"liaison-etat err", style:"margin:0 0 14px", text:"Jeton du bot : absent. Ajoute-le dans le coffre de Supabase (guide, étape 7 bis), sinon rien ne marche."}),
+      el("div", {class:"liaison-entete"},
+        el("div", {}, el("label", {for:"liaison-serveur", text:"Identifiant du serveur Discord"}), champServeur),
+        boutonTest),
+      ligneEtat,
+      el("h3", {class:"titre-plus", text:"Accès et grades du site"}),
+      grille,
+      el("h3", {class:"titre-plus", text:"Ce que le bot fait sur Discord"}),
+      el("p", {style:"margin:0;font-size:13px;color:var(--texte3)", text:"Il faut donner au bot les permissions « Gérer les rôles » et « Gérer les pseudos », et placer son rôle au-dessus des rôles qu'il donne. Ces changements suivent le perso principal de chaque joueur."}),
+      grillePlus,
+      el("div", {style:"display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:18px"},
+        el("button", {class:"btn", type:"button", text:"Appliquer à tout le monde", title:"Remet à jour les rôles et surnoms de tous les joueurs (après avoir enregistré)", onclick: async e => {
+          if (!await confirmer("Appliquer à tout le monde ?", "Le bot remet à jour les rôles et les surnoms de tous les joueurs, petit à petit (une dizaine toutes les 30 secondes). Enregistre la liaison avant.", "Appliquer")) return;
+          try { const n = await API.resynchroniserTous(); toast(n + " joueur(s) mis en file : le bot s'en occupe.", "ok"); } catch (err){ toast(messageErreur(err), "err"); }
+        }}), boutonSauver)));
+    dessinerBlocs(); dessinerPlus();
+  }
+
+  // ---------- automatismes Discord (admins) ----------
+  const blocAuto = el("div");
+  async function dessinerAutomatismes(){
+    let A;
+    try { A = await API.lireAutomatismes(); } catch (e){ remplir(blocAuto, etatVide("Automatismes indisponibles", messageErreur(e) + " As-tu lancé la mise à jour de la base (maj_site.sql) ?")); return; }
+    const R = {...A};
+    const inter = (cle, nom) => { const c = el("input", {type:"checkbox", checked:!!R[cle], "aria-label":"Activer : " + nom}); const lib = el("span", {text: R[cle] ? "Activé" : "Éteint"});
+      c.addEventListener("change", () => { R[cle] = c.checked; lib.textContent = c.checked ? "Activé" : "Éteint"; }); return el("label", {class:"case"}, c, lib); };
+    const nombre = (cle, min, max, suffixe, nom) => { const sel = el("select", {"aria-label":nom}); for (let i = min; i <= max; i++) sel.append(el("option", {value:String(i), selected: Number(R[cle]) === i, text:i + suffixe(i)})); sel.addEventListener("change", () => { R[cle] = Number(sel.value); }); return sel; };
+    const JOURS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+    const selJour = el("select", {"aria-label":"Jour du récap"}, JOURS.map((j, i) => el("option", {value:String(i), selected: Number(R.recap_jour) === i, text:j})));
+    selJour.addEventListener("change", () => { R.recap_jour = Number(selJour.value); });
+    const texte = el("textarea", {maxlength:"1500", "aria-label":"Message de bienvenue"}); texte.value = R.texte_bienvenue || "";
+    const ligne = (titre, aide, ...droite) => el("div", {class:"ligne-auto"}, el("div", {class:"txt"}, el("b", {text:titre}), el("span", {text:aide})), el("div", {style:"display:flex;gap:10px;align-items:center;flex-wrap:wrap"}, droite));
+    const etats = [];
+    if (!A.jeton) etats.push("Le jeton du bot n'est pas dans le coffre de Supabase : sans lui, aucun MP ne part (les messages restent dans les salons).");
+    if (!A.cron) etats.push("Les passages automatiques (pg_cron) ne sont pas actifs : active pg_cron dans Supabase, Database > Extensions, puis relance maj_site.sql. Sans ça, ni rappels ni récap, et certains MP peuvent rester bloqués.");
+    if (!A.site) etats.push("L'adresse du site n'est pas dans le coffre (site_url) : les messages n'auront pas de lien vers le site.");
+    const etatTest = el("span", {style:"font-size:13px;color:var(--texte3);flex:1 1 200px"});
+    const boutonTest = el("button", {class:"btn petit", type:"button", text:"M'envoyer un MP d'essai", onclick: async e => {
+      const b = e.currentTarget; b.disabled = true; etatTest.textContent = "Envoi…"; etatTest.style.color = "var(--texte3)";
+      try {
+        const r = await API.testerMp();
+        const M = {fait:["MP reçu par Discord : regarde tes messages privés.", "var(--valide)"], echec:["Discord a refusé le MP : vérifie que le bot est sur le serveur et que tes MP sont ouverts aux membres du serveur.", "var(--refuse)"],
+          sans_jeton:["Ajoute d'abord le jeton du bot dans le coffre de Supabase.", "var(--refuse)"], sans_discord:["Ton compte n'a pas d'identifiant Discord.", "var(--refuse)"],
+          trop_vite:["Attends quelques secondes avant de réessayer.", "var(--attente)"], lent:["Pas encore de réponse. Vérifie que pg_cron est actif.", "var(--attente)"]}[r] || ["Résultat : " + r, "var(--texte3)"];
+        etatTest.textContent = M[0]; etatTest.style.color = M[1];
+      } catch (err){ etatTest.textContent = messageErreur(err); etatTest.style.color = "var(--refuse)"; }
+      b.disabled = false;
+    }});
+    remplir(blocAuto, el("div", {class:"panneau"},
+      el("p", {style:"margin:0 0 6px;font-size:14px;color:var(--texte2)", text:"Le bot des suivis peut écrire en privé aux joueurs et relancer tout le monde à une heure fixe (heure de Paris). Si un MP est impossible (MP fermés), le message part dans le salon comme avant."}),
+      etats.map(t => el("p", {class:"liaison-etat err", style:"margin:8px 0 0", text:t})),
+      el("div", {class:"grille-liaison"},
+        el("div", {class:"bloc-liaison"},
+          el("div", {class:"tete"}, el("h3", {text:"Messages privés"})),
+          el("div", {class:"corps-liaison"},
+            ligne("Bienvenue", "Quand l'accès d'un joueur est accepté.", inter("mp_bienvenue", "message de bienvenue")),
+            texte,
+            el("p", {style:"margin:6px 0 4px", text:"{pseudo} est remplacé par le pseudo du joueur. Les liens du site et du règlement sont ajoutés tout seuls."}),
+            ligne("Suivis en privé", "Correction demandée, refus, réponse du staff, scène partagée : en MP au lieu du salon.", inter("mp_suivis", "suivis en privé")),
+            ligne("Suivi validé", "Un MP en plus de l'annonce publique.", inter("mp_valide", "MP de validation")),
+            el("div", {class:"ligne-auto"}, boutonTest, etatTest))),
+        el("div", {class:"bloc-liaison"},
+          el("div", {class:"tete"}, el("h3", {text:"Rappels et récap"})),
+          el("div", {class:"corps-liaison"},
+            ligne("Rappel au staff", "Dans le salon staff, s'il reste des suivis à relire depuis :", nombre("rappel_staff_jours", 1, 14, i => i > 1 ? " jours" : " jour", "Délai du rappel au staff"), inter("rappel_staff", "rappel au staff")),
+            ligne("Relance des joueurs", "Suivi « à corriger » sans réponse depuis (3 relances au plus) :", nombre("rappel_joueur_jours", 1, 14, i => i > 1 ? " jours" : " jour", "Délai de relance des joueurs"), inter("rappel_joueur", "relance des joueurs")),
+            ligne("Récap de la semaine", "Dans le salon public : suivis validés, promotions, techniques.", selJour, inter("recap", "récap de la semaine")),
+            ligne("Heure d'envoi", "Pour les rappels et le récap (heure de Paris).", nombre("heure", 0, 23, () => " h", "Heure d'envoi"))))),
+      el("div", {style:"display:flex;justify-content:flex-end;margin-top:18px"},
+        el("button", {class:"btn plein", type:"button", text:"Enregistrer les automatismes", onclick: async e => {
+          const b = e.currentTarget; b.disabled = true;
+          try { await API.enregistrerAutomatismes({...R, texte_bienvenue:texte.value}); toast("Automatismes enregistrés.", "ok"); }
+          catch (err){ toast(messageErreur(err), "err"); }
+          b.disabled = false;
+        }}))));
+  }
+
+  // ---------- nettoyage des dossiers et lien Roblox (admins) ----------
+  const blocNettoyage = el("div");
+  async function dessinerNettoyage(){
+    let N;
+    try { N = await API.lireNettoyage(); } catch (e){ remplir(blocNettoyage, etatVide("Nettoyage indisponible", messageErreur(e) + " As-tu lancé la mise à jour de la base (maj_site.sql) ?")); return; }
+    const R = {purge_captures_jours:N.purge_captures_jours, inactif_jours:N.inactif_jours, inactif_preavis:N.inactif_preavis};
+    const choix = (cle, valeurs, nom) => { const sel = el("select", {"aria-label":nom}, valeurs.map(([v, t]) => el("option", {value:String(v), selected: Number(R[cle]) === v, text:t})));
+      sel.addEventListener("change", () => { R[cle] = Number(sel.value); }); return sel; };
+    const ligne = (titre, aide, ...droite) => el("div", {class:"ligne-auto"}, el("div", {class:"txt"}, el("b", {text:titre}), el("span", {text:aide})), el("div", {style:"display:flex;gap:10px;align-items:center;flex-wrap:wrap"}, droite));
+    const etat = el("span", {style:"font-size:13px;color:var(--texte3);flex:1 1 200px"});
+    remplir(blocNettoyage, el("div", {class:"panneau"},
+      el("div", {class:"grille-liaison", style:"margin-top:0"},
+        el("div", {class:"bloc-liaison"},
+          el("div", {class:"tete"}, el("h3", {text:"Dossiers archivés et inactifs"})),
+          el("div", {class:"corps-liaison"},
+            ligne("Captures des persos morts", "Effacées après ce délai pour libérer la place. Le dossier et ses suivis restent lisibles.",
+              choix("purge_captures_jours", [[0, "Jamais"], [7, "7 jours"], [15, "15 jours"], [30, "30 jours"], [60, "60 jours"], [90, "90 jours"]], "Délai avant d'effacer les captures")),
+            ligne("Dossiers inactifs", "Supprimés (avec leurs suivis) quand plus rien ne s'y passe depuis…",
+              choix("inactif_jours", [[0, "Désactivé"], [14, "14 jours"], [20, "20 jours"], [30, "30 jours"], [45, "45 jours"], [60, "60 jours"], [90, "90 jours"]], "Délai d'inactivité")),
+            ligne("Avertissement avant", "Le joueur est prévenu (MP ou salon) ; un nouveau suivi garde le dossier.",
+              choix("inactif_preavis", [[3, "3 jours"], [5, "5 jours"], [7, "7 jours"], [10, "10 jours"]], "Préavis")),
+            el("div", {class:"ligne-auto"},
+              el("button", {class:"btn petit", type:"button", text:"Nettoyer les captures maintenant", onclick: async e => {
+                const b = e.currentTarget; b.disabled = true; etat.textContent = "Nettoyage…";
+                try { const r = await API.nettoyerCaptures(); etat.textContent = r.fichiers ? r.fichiers + " fichier(s) effacé(s)" + (r.dossiers ? ", " + r.dossiers + " dossier(s) archivé(s) vidé(s)." : ".") : "Rien à effacer."; }
+                catch (err){ etat.textContent = messageErreur(err); }
+                b.disabled = false;
+              }}), etat))),
+        el("div", {class:"bloc-liaison"},
+          el("div", {class:"tete"}, el("h3", {text:"Lien avec le jeu Roblox"})),
+          el("div", {class:"corps-liaison"},
+            el("p", {class:"liaison-etat " + (N.roblox_cle ? "ok" : "err"), style:"margin:4px 0 10px", text: N.roblox_cle ? "Clé du jeu : présente dans le coffre de Supabase." : "Clé du jeu absente : le jeu ne peut pas encore parler au site (guide, étape 7 quater)."}),
+            el("p", {text:N.comptes_relies + " compte(s) Roblox relié(s) · " + N.archives + " dossier(s) archivé(s)."}),
+            el("p", {text:"Quand un perso est wipe en jeu, seul le dossier actif du compte Roblox vérifié avec le même nom RP passe en archive. Sinon, le salon staff est prévenu pour vérifier à la main."})))),
+      el("div", {style:"display:flex;justify-content:flex-end;margin-top:18px"},
+        el("button", {class:"btn plein", type:"button", text:"Enregistrer le nettoyage", onclick: async e => {
+          const b = e.currentTarget; b.disabled = true;
+          try { await API.enregistrerNettoyage(R); toast("Nettoyage enregistré.", "ok"); } catch (err){ toast(messageErreur(err), "err"); }
+          b.disabled = false;
+        }}))));
+  }
+
   function dessinerParametres(){
     dessinerAccueil(); dessinerFond(); dessinerGrades(); dessinerVillages();
     // les listes de villages des clans suivent les changements
@@ -2905,10 +3399,19 @@ async function pageReglages(){
       el("h2", {class:"section", text:"Réponses rapides du staff"}),
       el("button", {class:"btn plein", onclick: () => formModele(null), text:"Nouvelle réponse"})),
     listeModeles,
+    ETAT.moi.est_fondateur ? el("h2", {class:"section", text:"Liaison Discord"}) : null,
+    ETAT.moi.est_fondateur ? blocLiaison : null,
+    el("h2", {class:"section", text:"Automatismes Discord"}),
+    blocAuto,
+    el("h2", {class:"section", text:"Nettoyage des dossiers"}),
+    blocNettoyage,
     el("h2", {class:"section", text:"Journal des actions"}),
     blocJournal);
   dessiner();
   dessinerParametres();
+  dessinerLiaison();
+  dessinerAutomatismes();
+  dessinerNettoyage();
 }
 
 /* ---------- équipe (admins) ---------- */
@@ -3132,7 +3635,8 @@ function pageConfidentialite(){
       el("p", {class:"sous", text:"Ce que le site garde sur toi, qui le voit, et comment tout effacer."}))),
     el("div", {class:"panneau"}, el("div", {class:"texte-page"},
       ...s("Ce que le site garde",
-        ul("Ton compte Discord : ton identifiant, ton pseudo et ton avatar, récupérés quand tu te connectes. Jamais ton e-mail ni ton mot de passe.",
+        ul("Ton compte Discord : ton identifiant, ton pseudo et ton avatar, récupérés quand tu te connectes. Discord transmet aussi ton adresse e-mail au service de connexion : elle n'est affichée nulle part sur le site, ni le staff ni les joueurs ne la voient. Jamais ton mot de passe.",
+           "Tes rôles sur le serveur Discord : vérifiés quand tu ouvres le site, pour savoir si tu as accès (whitelist) et si tu fais partie du staff. Seul le résultat est gardé, pas la liste de tes rôles.",
            "Tes dossiers de personnage : prénom, clan, village, grade, portrait et état.",
            "Tes suivis : récits, captures d'écran, liens vidéo, joueurs présents.",
            "Les messages échangés avec le staff sur tes suivis.",
@@ -3230,18 +3734,40 @@ async function route(){
   if (a === "mes-dossiers") return pageMesDossiers();
   return pageHub();
 }
-async function demarrer(){
+// Rôles Discord : vérifiés une fois à l'ouverture du site, et à chaque « Vérifier à nouveau »
+const VERIF_ROLES = {verifies:false, resultat:null};
+const signature = p => p ? [p.acces, p.est_staff, p.est_admin, p.est_fondateur].join("|") : "";
+async function demarrer(forcerRoles){
   ETAT.moi = null;
   try { appliquerParametres(await API.parametres()); } catch { appliquerParametres(null); }
   if (API.connecte()){
     try { ETAT.moi = await API.moi(); }
     catch (e){ toast("Profil introuvable : " + messageErreur(e), "err"); }
+    if (ETAT.moi && !ETAT.moi.est_fondateur && (forcerRoles || !VERIF_ROLES.verifies)){
+      VERIF_ROLES.verifies = true;
+      const avant = signature(ETAT.moi);
+      const verif = API.verifierRoles().catch(() => "indisponible").then(async r => {
+        VERIF_ROLES.resultat = r;
+        if (r !== "change") return false;
+        try { const moi = await API.moi(); if (signature(moi) !== avant){ ETAT.moi = moi; return true; } } catch {}
+        return false;
+      });
+      if (!estAccepteP(ETAT.moi) || forcerRoles){
+        await verif; // sans accès : on attend la réponse pour entrer directement
+      } else {
+        verif.then(change => { if (change) demarrer(); }); // déjà accepté : en arrière-plan
+      }
+    }
     if (ETAT.moi){
       try {
         const [cats, clans] = await Promise.all([API.categories(), API.clans()]);
         ETAT.categories = Array.isArray(cats) && cats.length ? cats : null;
         ETAT.clans = Array.isArray(clans) ? clans : null;
       } catch { ETAT.categories = null; ETAT.clans = null; }
+    }
+    if (ETAT.moi && estAdminP(ETAT.moi) && !API.estDemo){
+      const jour = new Date().toISOString().slice(0, 10);
+      if (memoire.lire("nettoyage:jour") !== jour){ memoire.ecrire("nettoyage:jour", jour); API.nettoyerCaptures().catch(() => {}); }
     }
     if (ETAT.moi && estStaffP(ETAT.moi)){
       try { ETAT.attente = await API.compteAttente(estAdminP(ETAT.moi)); } catch { ETAT.attente = 0; }
