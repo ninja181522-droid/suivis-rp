@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Sécurité : le navigateur refuse tout script ou connexion qui ne vient pas du site ou de Supabase -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Suivis RP · Atome RP</title>
 <meta name="description" content="Les dossiers de tes personnages, tes suivis RP et tes échanges avec le staff d'Atome RP, au même endroit.">
 <meta name="theme-color" content="#0e0b14">
@@ -1051,21 +1054,21 @@ function apiSupabase(){
       return "echec";
     },
     async mesPersonnages(){
-      return toutes(() => sb.from("personnages").select("*, suivis(" + SEL_SUIVI_COURT + ")").eq("joueur_id", uid).order("cree_le").order("id"));
+      return toutes(() => sb.from("personnages").select("*, suivis!suivis_personnage_id_fkey(" + SEL_SUIVI_COURT + ")").eq("joueur_id", uid).order("cree_le").order("id"));
     },
     async personnage(id){ return ok(await sb.from("personnages").select("*, joueur:profils(id, pseudo, avatar_url)").eq("id", id).maybeSingle()); },
     async creerPersonnage(d){ return ok(await sb.from("personnages").insert({...d, joueur_id: uid}).select().single()); },
     async modifierPersonnage(id, d){ return ok(await sb.from("personnages").update(d).eq("id", id).select().single()); },
     async chercherTechniques(q){
       const motif = "%" + String(q).replace(/[%_,()*\\]/g, " ").trim() + "%";
-      return ok(await sb.from("suivis").select("id, genre, technique, traite_le, personnage:personnages(id, prenom, clan, village)")
+      return ok(await sb.from("suivis").select("id, genre, technique, traite_le, personnage:personnages!suivis_personnage_id_fkey(id, prenom, clan, village)")
         .eq("statut", "valide").ilike("technique", motif).order("traite_le", {ascending:false}).limit(60));
     },
     async suivisDe(persoId){
       // ses propres suivis + les scènes partagées auxquelles le staff l'a rattaché
       const [propres, liens] = await Promise.all([
         toutes(() => sb.from("suivis").select(SEL_SUIVI_COURT + ", technique, grade_vise").eq("personnage_id", persoId).order("cree_le", {ascending:false}).order("id")),
-        toutes(() => sb.from("suivi_participants").select("suivi:suivis(" + SEL_SUIVI_COURT + ", technique, grade_vise, personnage:personnages(id, prenom, clan, village))").eq("personnage_id", persoId).order("suivi_id")).catch(() => [])]);
+        toutes(() => sb.from("suivi_participants").select("suivi:suivis(" + SEL_SUIVI_COURT + ", technique, grade_vise, personnage:personnages!suivis_personnage_id_fkey(id, prenom, clan, village))").eq("personnage_id", persoId).order("suivi_id")).catch(() => [])]);
       const partages = liens.map(l => l.suivi).filter(Boolean).map(s => ({...s, partage:true}));
       return propres.concat(partages).sort((a, b) => (b.cree_le || "").localeCompare(a.cree_le || ""));
     },
@@ -1085,7 +1088,7 @@ function apiSupabase(){
       if (!r || !r.length) throw new Error("Seul l'auteur de l'avertissement ou un admin peut le retirer.");
     },
     async suivi(id){
-      return ok(await sb.from("suivis").select("*, personnage:personnages(*, joueur:profils(id, pseudo, avatar_url)), traiteur:profils!suivis_traite_par_fkey(pseudo), preneur:profils!suivis_pris_par_fkey(pseudo)").eq("id", id).maybeSingle());
+      return ok(await sb.from("suivis").select("*, personnage:personnages!suivis_personnage_id_fkey(*, joueur:profils(id, pseudo, avatar_url)), traiteur:profils!suivis_traite_par_fkey(pseudo), preneur:profils!suivis_pris_par_fkey(pseudo)").eq("id", id).maybeSingle());
     },
     async creerSuivi(d){ return ok(await sb.from("suivis").insert({...d, auteur_id: uid}).select().single()); },
     async modifierSuivi(id, d){ return ok(await sb.from("suivis").update({...d, statut:"en_attente"}).eq("id", id).select().single()); },
@@ -1110,7 +1113,7 @@ function apiSupabase(){
     async fileStaff(){
       // tout ce qui est en cours, les validés des 7 derniers jours et les refusés (jamais tout l'historique)
       const semaine = new Date(Date.now() - 7*86400e3).toISOString();
-      return toutes(() => sb.from("suivis").select(SEL_SUIVI_COURT + ", preneur:profils!suivis_pris_par_fkey(pseudo), personnage:personnages(id, prenom, clan, village, joueur:profils(id, pseudo, avatar_url))")
+      return toutes(() => sb.from("suivis").select(SEL_SUIVI_COURT + ", preneur:profils!suivis_pris_par_fkey(pseudo), personnage:personnages!suivis_personnage_id_fkey(id, prenom, clan, village, joueur:profils(id, pseudo, avatar_url))")
         .or("statut.in.(en_attente,a_corriger,a_confirmer,refuse),and(statut.eq.valide,traite_le.gte." + semaine + ")")
         .order("cree_le", {ascending:false}).order("id"));
     },
@@ -1118,7 +1121,7 @@ function apiSupabase(){
       const { count, error } = await sb.from("suivis").select("id", {count:"exact", head:true}).in("statut", admin ? ["en_attente","a_confirmer"] : ["en_attente"]);
       if (error) throw error; return count || 0;
     },
-    async tousPersonnages(){ return toutes(() => sb.from("personnages").select("*, joueur:profils(id, pseudo, avatar_url), suivis(id, statut)").order("prenom").order("id")); },
+    async tousPersonnages(){ return toutes(() => sb.from("personnages").select("*, joueur:profils(id, pseudo, avatar_url), suivis!suivis_personnage_id_fkey(id, statut)").order("prenom").order("id")); },
     async membres(){ return toutes(() => sb.from("profils").select("*").order("pseudo").order("id")); },
     async definirStaff(id, v){ ok(await sb.rpc("definir_staff", {p_profil:id, p_valeur:v})); },
     async definirAdmin(id, v){ ok(await sb.rpc("definir_admin", {p_profil:id, p_valeur:v})); },
@@ -1473,7 +1476,8 @@ function apiDemo(){
         {id:"710000000000000005", nom:"Whitelist", couleur:0x2ecc71, position:5}, {id:"710000000000000006", nom:"Ancien", couleur:0x1abc9c, position:4},
         {id:"710000000000000007", nom:"Sanctionné", couleur:0xe74c3c, position:3}, {id:"710000000000000008", nom:"Suivis Atome RP", couleur:0, position:2, gere:true},
         {id:"710000000000000011", nom:"Genin", couleur:0x95a5a6, position:1}, {id:"710000000000000012", nom:"Chuunin", couleur:0x95a5a6, position:1},
-        {id:"710000000000000021", nom:"Suna", couleur:0xe6b35a, position:1}, {id:"710000000000000022", nom:"Konoha", couleur:0x4caf7a, position:1}], salons}; },
+        {id:"710000000000000021", nom:"Suna", couleur:0xe6b35a, position:1}, {id:"710000000000000022", nom:"Konoha", couleur:0x4caf7a, position:1},
+        {id:"710000000000000031", nom:"Genin Konoha", couleur:0x4caf7a, position:1}, {id:"710000000000000032", nom:"Genin suna", couleur:0xe6b35a, position:1}], salons}; },
     async envoyer(sid, contenu){ await attendre(); const s = db.suivis.find(x => x.id === sid); if (!s || !peutVoirSuivi(s)) refus();
       const m = {id:++msgSeq, suivi_id:sid, auteur_id:moiId, genre:"message", contenu, cree_le:maintenant()};
       pousserMessage(m); s.derniere_activite = m.cree_le; s.dernier_auteur = moiId; return copie(m); },
@@ -3134,7 +3138,7 @@ async function pageReglages(){
     const reglage = {};
     PARTIES.forEach(p => { const v = L[p.cle] || {}; reglage[p.cle] = {actif:!!v.actif, roles:Array.isArray(v.roles) ? v.roles.slice() : [], retirer: v.retirer !== false}; });
     const plus = {
-      grades: {actif:!!(L.grades && L.grades.actif), roles:{...((L.grades && L.grades.roles) || {})}},
+      grades: {actif:!!(L.grades && L.grades.actif), roles:{...((L.grades && L.grades.roles) || {})}, mode:(L.grades && L.grades.mode) === "combine" ? "combine" : "separe"},
       villages: {actif:!!(L.villages && L.villages.actif), roles:{...((L.villages && L.villages.roles) || {})}},
       dossier: {actif:!!(L.dossier && L.dossier.actif), role:(L.dossier && L.dossier.role) || ""},
       surnom: {actif:!!(L.surnom && L.surnom.actif)},
@@ -3161,8 +3165,30 @@ async function pageReglages(){
         el("div", {class:"corps-liaison"}, el("p", {text:aide}), corps));
     };
     function dessinerPlus(){
-      const table = (cle, liste) => el("div", {class:"table-roles"}, liste.flatMap(nom => [el("span", {text:nom}),
-        choixRole(plus[cle].roles[nom] || "", v => { if (v) plus[cle].roles[nom] = v; else delete plus[cle].roles[nom]; }, "Rôle pour " + nom)]));
+      // liste de [clé, libellé] ; pour les grades combinés, la clé est « Grade|Village »
+      const table = (cle, liste) => el("div", {class:"table-roles"}, liste.flatMap(([k, lib]) => [el("span", {text:lib}),
+        choixRole(plus[cle].roles[k] || "", v => { if (v) plus[cle].roles[k] = v; else delete plus[cle].roles[k]; }, "Rôle pour " + lib)]));
+      const simplifier = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+      const clesGrades = plus.grades.mode === "combine"
+        ? GRADES.flatMap(g => VILLAGES.map(v => [g + "|" + v, g + " · " + v]))
+        : GRADES.map(g => [g, g]);
+      // associe tout seul les rôles dont le nom correspond (« Genin Konoha », « Genin »…), sans écraser un choix déjà fait
+      const associer = () => {
+        if (!etat.roles) return toast("Clique d'abord « Tester et charger les rôles ».", "err");
+        let n = 0;
+        const parNom = new Map(etat.roles.filter(r => !r.gere).map(r => [simplifier(r.nom), r.id]));
+        const remplir1 = (cle, liste) => liste.forEach(([k, lib]) => {
+          if (plus[cle].roles[k]) return;
+          const id = parNom.get(simplifier(lib.replace(" · ", " "))); if (id){ plus[cle].roles[k] = id; n++; }
+        });
+        remplir1("grades", clesGrades); remplir1("villages", VILLAGES.map(v => [v, v]));
+        toast(n ? n + " rôle(s) associé(s) par leur nom. Vérifie, puis enregistre." : "Aucun rôle au nom correspondant trouvé.", n ? "ok" : "err");
+        dessinerPlus();
+      };
+      const choixMode = el("select", {"aria-label":"Forme des rôles de grade"},
+        el("option", {value:"separe", selected: plus.grades.mode !== "combine", text:"Un rôle par grade (« Genin »)"}),
+        el("option", {value:"combine", selected: plus.grades.mode === "combine", text:"Un rôle par grade et village (« Genin Konoha »)"}));
+      choixMode.addEventListener("change", () => { plus.grades.mode = choixMode.value; dessinerPlus(); });
       let choixSalon;
       if (salons){
         choixSalon = el("select", {"aria-label":"Salon du mémorial"}, el("option", {value:"", text:"Choisir un salon"}),
@@ -3173,8 +3199,9 @@ async function pageReglages(){
         choixSalon.addEventListener("change", () => { plus.memorial.salon = choixSalon.value.trim(); });
       }
       remplir(grillePlus,
-        blocPlus("grades", "Rôles de grade", "Le grade du perso principal donne ce rôle ; l'ancien rôle de grade est retiré.", table("grades", GRADES)),
-        blocPlus("villages", "Rôles de village", "Le village du perso principal donne ce rôle ; l'ancien est retiré.", table("villages", VILLAGES)),
+        blocPlus("grades", "Rôles de grade", "Le grade du perso principal donne ce rôle ; l'ancien rôle de grade est retiré.",
+          choixMode, el("button", {class:"btn petit", type:"button", style:"margin:10px 0 4px", onclick: associer, text:"Associer par le nom des rôles"}), table("grades", clesGrades)),
+        blocPlus("villages", "Rôles de village", plus.grades.mode === "combine" ? "Facultatif : avec des rôles « grade + village », le village est déjà dans le rôle de grade." : "Le village du perso principal donne ce rôle ; l'ancien est retiré.", table("villages", VILLAGES.map(v => [v, v]))),
         blocPlus("dossier", "Rôle « dossier actif »", "Donné quand le joueur a au moins un dossier actif, retiré quand il n'en a plus.",
           choixRole(plus.dossier.role, v => { plus.dossier.role = v; }, "Rôle dossier actif")),
         blocPlus("surnom", "Surnom RP", "Le bot renomme le joueur « Prénom Clan (pseudo) » d'après son perso principal (32 caractères au plus : sans le pseudo si c'est trop long). Discord ne permet pas de renommer le propriétaire du serveur, ni quelqu'un qui a un rôle plus haut que le bot."),
@@ -3778,6 +3805,11 @@ async function demarrer(forcerRoles){
 }
 window.addEventListener("hashchange", route);
 (async () => {
+  // le vrai site ne s'affiche pas dans le cadre d'un autre site (piège à clics)
+  if (!DEMO && window.top !== window.self){
+    document.body.replaceChildren(el("p", {style:"margin:40px;font:16px sans-serif", text:"Ouvre le site directement : "}, el("a", {href:location.href, target:"_top", rel:"noopener", text:location.href})));
+    return;
+  }
   try { await API.init(demarrer); }
   catch (e){ document.getElementById("app").append(el("div", {class:"panneau", style:"margin:40px auto;max-width:520px"}, el("b", {text:"Le site n'arrive pas à se connecter."}), el("p", {text:messageErreur(e)}))); return; }
   demarrer();
